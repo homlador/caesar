@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>Caesar-Chiffre · Aufgaben</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f2e9;
+      --card: #fffefa;
+      --ink: #192b38;
+      --muted: #64737a;
+      --line: #dedfd6;
+      --accent: #bd4d2e;
+      --accent-dark: #91371f;
+      --green: #27725b;
+      --green-soft: #e8f3ec;
+      --red: #a33e36;
+      --red-soft: #fbebE8;
+      --blue-soft: #eaf0f2;
+      --shadow: 0 12px 32px rgb(25 43 56 / 7%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 85% 0%, rgb(232 219 187 / 40%), transparent 30rem),
+        var(--paper);
+      color: var(--ink);
+      font: 16px/1.6 "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+
+    button, input, select { font: inherit; }
+
+    .page {
+      width: min(100% - 2rem, 940px);
+      margin: 0 auto;
+      padding: 3.5rem 0 5rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 .55rem;
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, p { margin-top: 0; }
+
+    h1 {
+      max-width: 700px;
+      margin-bottom: .7rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      font-weight: 500;
+      letter-spacing: -.045em;
+      line-height: 1.04;
+    }
+
+    .intro {
+      max-width: 620px;
+      margin-bottom: 2rem;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .notice {
+      display: flex;
+      gap: .75rem;
+      align-items: flex-start;
+      margin: 1.5rem 0 2.5rem;
+      padding: 1rem 1.15rem;
+      border: 1px solid #d9e0dc;
+      border-radius: 12px;
+      background: rgb(255 254 250 / 75%);
+      color: #43565d;
+    }
+
+    .notice strong { color: var(--ink); }
+
+    .task-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .task-nav button {
+      width: 2.8rem;
+      padding: .5rem;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+    }
+
+    .task-nav button:hover { background: #f7e9df; }
+    .task-nav button[aria-current="step"] {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: white;
+    }
+
+    .task-next { margin-top: 1rem; }
+    [hidden] { display: none !important; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      min-width: 0;
+      padding: 1.45rem;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .card.wide { grid-column: 1 / -1; }
+
+    .card-head {
+      display: flex;
+      gap: .8rem;
+      align-items: center;
+      margin-bottom: .8rem;
+    }
+
+    .number {
+      display: grid;
+      width: 2.2rem;
+      height: 2.2rem;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 50%;
+      background: #f7e9df;
+      color: var(--accent-dark);
+      font-size: .9rem;
+      font-weight: 800;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.38rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .card p { color: #4e5e64; }
+    .card > p { margin-bottom: 1rem; }
+
+    .cipher {
+      display: inline-block;
+      margin: .2rem 0 .9rem;
+      padding: .45rem .7rem;
+      border-radius: 7px;
+      background: var(--blue-soft);
+      color: var(--ink);
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    label {
+      display: block;
+      margin: .35rem 0 .35rem;
+      color: var(--ink);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      min-height: 2.8rem;
+      padding: .55rem .75rem;
+      border: 1px solid #cbd1ce;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    input:focus, select:focus, button:focus-visible {
+      outline: 3px solid rgb(189 77 46 / 25%);
+      outline-offset: 2px;
+      border-color: var(--accent);
+    }
+
+    .answer-row {
+      display: flex;
+      gap: .55rem;
+      align-items: end;
+    }
+
+    .answer-row > div { flex: 1; min-width: 0; }
+
+    button {
+      min-height: 2.8rem;
+      padding: .55rem .9rem;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: white;
+      cursor: pointer;
+      font-weight: 750;
+      transition: background .15s ease, transform .15s ease;
+    }
+
+    button:hover { background: var(--accent-dark); }
+    button:active { transform: translateY(1px); }
+
+    .feedback {
+      min-height: 1.65rem;
+      margin: .65rem 0 0;
+      font-size: .92rem;
+      font-weight: 700;
+    }
+
+    .feedback.success { color: var(--green); }
+    .feedback.error { color: var(--red); }
+
+    .quiz-question {
+      margin: 0 0 1rem;
+      padding: .8rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+
+    .quiz-question legend { padding: 0 .25rem; font-weight: 700; }
+    .quiz-question label { font-weight: 500; cursor: pointer; }
+    .quiz-question input { margin-right: .4rem; accent-color: var(--accent); }
+
+    .sequence {
+      display: grid;
+      gap: .55rem;
+      margin: .9rem 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .sequence-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      gap: .4rem;
+      align-items: center;
+      padding: .65rem .75rem;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+    }
+
+    .sequence-row.dragging {
+      border-color: var(--accent);
+      background: #f7e9df;
+    }
+
+    .sequence-row button {
+      min-width: 2.3rem;
+      min-height: 2.3rem;
+      padding: .3rem;
+      background: var(--blue-soft);
+      color: var(--ink);
+    }
+
+    .sequence-row button:hover { background: #dce7ea; }
+    .sequence-row .drag-handle { cursor: grab; touch-action: none; font-size: 1.3rem; }
+    .sequence-row .drag-handle:active { cursor: grabbing; }
+
+    .result-box {
+      display: block;
+      width: 100%;
+      min-height: 3rem;
+      padding: .7rem .8rem;
+      overflow-wrap: anywhere;
+      border: 1px dashed #b6c8bd;
+      border-radius: 9px;
+      background: var(--green-soft);
+      color: #205943;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .muted, .hint {
+      color: var(--muted) !important;
+      font-size: .88rem;
+    }
+
+    .quote {
+      padding: .9rem 1rem;
+      border-left: 3px solid #d8a777;
+      background: #f8f4eb;
+      color: #43525a;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+    }
+
+    .small { font-size: .9rem; }
+    footer { padding-top: 2rem; color: var(--muted); font-size: .83rem; text-align: center; }
+
+    @media (max-width: 680px) {
+      .page { width: min(100% - 1.25rem, 540px); padding-top: 2.3rem; }
+      .grid { grid-template-columns: 1fr; }
+      .card.wide { grid-column: auto; }
+      .card { padding: 1.2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Die Caesar-Chiffre</h1>
+      <p class="intro">Entschlüssen & Verschlüsseln</p>
+    </header>
+
+    <nav class="task-nav" aria-label="Aufgaben auswählen">
+      <button type="button" aria-label="Aufgabe 1" aria-current="step">1</button>
+      <button type="button" aria-label="Aufgabe 2">2</button>
+      <button type="button" aria-label="Aufgabe 3">3</button>
+      <button type="button" aria-label="Aufgabe 4">4</button>
+      <button type="button" aria-label="Aufgabe 5">5</button>
+      <button type="button" aria-label="Aufgabe 6">6</button>
+      <button type="button" aria-label="Aufgabe 7">7</button>
+      <button type="button" aria-label="Aufgabe 8">8</button>
+      <button type="button" aria-label="Aufgabe 9">9</button>
+      <button type="button" aria-label="Aufgabe 10">10</button>
+    </nav>
+
+    <section class="tasks" aria-label="Aufgaben">
+      <article class="card">
+        <div class="card-head"><span class="number">1</span><h2>Ein kurzes Wort</h2></div>
+        <p>Entschlüssle das Wort mit Schlüssel 4.</p>
+        <div class="cipher" aria-label="Geheimtext LEPPS">LEPPS</div>
+        <form class="check-form" data-answer="HALLO">
+          <label for="answer-1">Klartext</label>
+          <div class="answer-row"><div><input id="answer-1" type="text" autocomplete="off" required></div><button type="submit">Prüfen</button></div>
+          <p class="feedback" aria-live="polite"></p>
+        </form>
+      </article>
+
+      <article class="card" hidden>
+        <div class="card-head"><span class="number">2</span><h2>Die Chiffrierscheibe</h2></div>
+        <p>Wähle für jede Frage die richtige Antwort.</p>
+        <form class="quiz-form">
+          <fieldset class="quiz-question">
+            <legend>Was ist der Schlüssel?</legend>
+            <label><input type="radio" name="key" value="zahl" required>Die Zahl</label>
+            <label><input type="radio" name="key" value="buchstabe">Ein Buchstabe</label>
+            <label><input type="radio" name="key" value="wort">Ein Wort</label>
+          </fieldset>
+          <fieldset class="quiz-question">
+            <legend>Wo sind die Buchstaben des Geheimtexts?</legend>
+            <label><input type="radio" name="geheimtext" value="innen" required>Auf der inneren Scheibe</label>
+            <label><input type="radio" name="geheimtext" value="aussen">Auf der äußeren Scheibe</label>
+            <label><input type="radio" name="geheimtext" value="beide">Auf beiden Scheiben</label>
+          </fieldset>
+          <fieldset class="quiz-question">
+            <legend>Wo sind die Buchstaben des Klartexts?</legend>
+            <label><input type="radio" name="klartext" value="aussen" required>Auf der äußeren Scheibe</label>
+            <label><input type="radio" name="klartext" value="beide">Auf beiden Scheiben</label>
+            <label><input type="radio" name="klartext" value="innen">Auf der inneren Scheibe</label>
+          </fieldset>
+          <button type="submit">Prüfen</button>
+          <p class="feedback" aria-live="polite"></p>
+        </form>
+      </article>
+
+      <article class="card" hidden>
+        <div class="card-head"><span class="number">3</span><h2>Ein berühmtes Zitat</h2></div>
+        <p>Entschlüssle die Nachricht. Der Schlüssel ist 3.</p>
+        <div class="cipher" aria-label="Geheimtext YHQL YLGL YLFL">YHQL YLGL YLFL</div>
+        <form class="check-form" data-answer="VENI VIDI VICI">
+          <label for="answer-3">Klartext</label>
+          <div class="answer-row"><div><input id="answer-3" type="text" autocomplete="off" required></div><button type="submit">Prüfen</button></div>
+          <p class="feedback" aria-live="polite"></p>
+        </form>
+        <details class="small">
+          <summary>Hintergrund</summary>
+          <p>Es ist ein bekanntes lateinisches Zitat, das Gaius Julius Caesar zugeschrieben wird. Auf Deutsch: „Ich kam, ich sah, ich siegte.“</p>
+        </details>
+      </article>
+
+      <article class="card" hidden>
+        <div class="card-head"><span class="number">4</span><h2>Geheimschrift selbst machen</h2></div>
+        <p>Verschlüssle CAESAR mit Schlüssel 5.</p>
+        <form class="check-form" data-answer="HFZXFW">
+          <label for="answer-4">Geheimtext</label>
+          <div class="answer-row"><div><input id="answer-4" type="text" autocomplete="off" required></div><button type="submit">Prüfen</button></div>
+          <p class="feedback" aria-live="polite"></p>
+        </form>
+      </article>
+
+      <article class="card" hidden>
+        <div class="card-head"><span class="number">5</span><h2>Richtig entschlüsseln</h2></div>
+        <p>Bringe die Schritte zum Entschlüsseln in die richtige Reihenfolge. Ziehe sie am Griff oder benutze die Pfeile.</p>
+        <ol class="sequence" aria-label="Schritte zum Entschlüsseln">
+          <li class="sequence-row" data-step="3"><button class="drag-handle" type="button" aria-label="Klartext darunter ablesen verschieben">⠿</button><span>Den Buchstaben aus dem Klartext darunter ablesen</span><button class="move-up" type="button" aria-label="Klartext darunter ablesen nach oben">↑</button><button class="move-down" type="button" aria-label="Klartext darunter ablesen nach unten">↓</button></li>
+          <li class="sequence-row" data-step="1"><button class="drag-handle" type="button" aria-label="Schlüssel einstellen verschieben">⠿</button><span>Schlüssel einstellen</span><button class="move-up" type="button" aria-label="Schlüssel einstellen nach oben">↑</button><button class="move-down" type="button" aria-label="Schlüssel einstellen nach unten">↓</button></li>
+          <li class="sequence-row" data-step="2"><button class="drag-handle" type="button" aria-label="Geheimtext außen finden verschieben">⠿</button><span>Den Buchstaben aus dem Geheimtext außen finden</span><button class="move-up" type="button" aria-label="Geheimtext außen finden nach oben">↑</button><button class="move-down" type="button" aria-label="Geheimtext außen finden nach unten">↓</button></li>
+        </ol>
+        <button class="sequence-check" type="button">Reihenfolge prüfen</button>
+        <p class="feedback" aria-live="polite"></p>
+      </article>
+
+      <article class="card" hidden>
+        <div class="card-head"><span class="number">6</span><h2>Richtig verschlüsseln</h2></div>
+        <p>Bringe die Schritte zum Verschlüsseln in die richtige Reihenfolge. Ziehe sie am Griff oder benutze die Pfeile.</p>
+        <ol class="sequence" aria-label="Schritte zum Verschlüsseln">
+          <li class="sequence-row" data-step="2"><button class="drag-handle" type="button" aria-label="Klartext in der kleinen Scheibe finden verschieben">⠿</button><span>Den Buchstaben aus dem Klartext in der inneren Scheibe finden</span><button class="move-up" type="button" aria-label="Klartext in der kleinen Scheibe finden nach oben">↑</button><button class="move-down" type="button" aria-label="Klartext in der kleinen Scheibe finden nach unten">↓</button></li>
+          <li class="sequence-row" data-step="3"><button class="drag-handle" type="button" aria-label="Geheimtext darüber ablesen verschieben">⠿</button><span>Den Buchstaben aus dem Geheimtext darüber ablesen</span><button class="move-up" type="button" aria-label="Geheimtext darüber ablesen nach oben">↑</button><button class="move-down" type="button" aria-label="Geheimtext darüber ablesen nach unten">↓</button></li>
+          <li class="sequence-row" data-step="1"><button class="drag-handle" type="button" aria-label="Schlüssel einstellen verschieben">⠿</button><span>Schlüssel einstellen</span><button class="move-up" type="button" aria-label="Schlüssel einstellen nach oben">↑</button><button class="move-down" type="button" aria-label="Schlüssel einstellen nach unten">↓</button></li>
+        </ol>
+        <button class="sequence-check" type="button">Reihenfolge prüfen</button>
+        <p class="feedback" aria-live="polite"></p>
+      </article>
+
+      <article class="card" hidden>
+        <div class="card-head"><span class="number">7</span><h2>Nachricht an Kleopatra</h2></div>
+        <p>Finde den passenden Schlüssel und entschlüssle die Nachricht. Zur Auswahl stehen 2, 7, 10 und 13.</p>
+        <div class="cipher">SPLIL RSLVWHAYH, AYLMMLU DPY BUZ ILP KLU WFYHTPKLU?</div>
+        <form class="check-form" data-answer="LIEBE KLEOPATRA, TREFFEN WIR UNS BEI DEN PYRAMIDEN?">
+          <label for="answer-7">Klartext</label>
+          <input id="answer-7" type="text" autocomplete="off" required>
+          <button type="submit">Prüfen</button>
+          <p class="feedback" aria-live="polite"></p>
+        </form>
+      </article>
+
+      <article class="card" hidden>
+        <div class="card-head"><span class="number">8</span><h2>Eine Antwort für Caesar</h2></div>
+        <p>Verschlüssle die Nachricht mit Schlüssel 13.</p>
+        <div class="quote">LIEBER CAESAR, ICH WERDE DA SEIN.</div>
+        <form class="check-form" data-answer="YVRORE PNRFNE, VPU JREQR QN FRVA.">
+          <label for="answer-8">Geheimtext</label>
+          <input id="answer-8" type="text" autocomplete="off" required>
+          <p class="hint">Achte darauf, Satzzeichen und Leerzeichen zu übernehmen.</p>
+          <button type="submit">Prüfen</button>
+          <p class="feedback" aria-live="polite"></p>
+        </form>
+      </article>
+
+      <article class="card" hidden>
+        <div class="card-head"><span class="number">9</span><h2>Wie viele Schlüssel?</h2></div>
+        <p>Wie viele sinnvolle Schlüssel gibt es bei der Caesar-Chiffre mit dem Alphabet A–Z?</p>
+        <form class="check-form" data-answer="25">
+          <label for="answer-9">Anzahl möglicher Schlüssel</label>
+          <div class="answer-row"><div><input id="answer-9" type="number" min="0" max="26" step="1" required></div><button type="submit">Prüfen</button></div>
+          <p class="feedback" aria-live="polite"></p>
+        </form>
+      </article>
+
+      <article class="card wide" hidden>
+        <div class="card-head"><span class="number">10</span><h2>Dein Lieblingsessen</h2></div>
+        <p>Verschlüssle dein Lieblingsessen. Wähle einen Schlüssel und lies den Geheimtext ab.</p>
+        <div class="grid">
+          <div>
+            <label for="favorite-food">Lieblingsessen</label>
+            <input id="favorite-food" type="text" placeholder="z. B. PIZZA" autocomplete="off">
+          </div>
+          <div>
+            <label for="favorite-key">Schlüssel (1–25)</label>
+            <input id="favorite-key" type="number" min="1" max="25" step="1" value="3">
+          </div>
+        </div>
+        <label for="favorite-result">Dein Geheimtext</label>
+        <output id="favorite-result" class="result-box" aria-live="polite">Dein Geheimtext erscheint hier</output>
+        <p class="hint">Es werden die Buchstaben A–Z verschoben. Leerzeichen, Satzzeichen und andere Zeichen bleiben unverändert.</p>
+      </article>
+    </section>
+    <button class="task-next" type="button">Weiter →</button>
+
+  </main>
+
+  <script>
+    "use strict";
+
+    const tasks = [...document.querySelectorAll(".tasks > .card")];
+    const taskButtons = [...document.querySelectorAll(".task-nav button")];
+    const nextButton = document.querySelector(".task-next");
+    let currentTask = 0;
+
+    function showTask(index) {
+      currentTask = index;
+      tasks.forEach((task, taskIndex) => {
+        task.hidden = taskIndex !== index;
+      });
+      taskButtons.forEach((button, buttonIndex) => {
+        if (buttonIndex === index) button.setAttribute("aria-current", "step");
+        else button.removeAttribute("aria-current");
+      });
+      nextButton.hidden = index === tasks.length - 1;
+      const heading = tasks[index].querySelector("h2");
+      heading.tabIndex = -1;
+      heading.focus();
+    }
+
+    taskButtons.forEach((button, index) => {
+      button.addEventListener("click", () => showTask(index));
+    });
+    nextButton.addEventListener("click", () => showTask(currentTask + 1));
+
+    function normalize(value) {
+      return value.toLocaleUpperCase("de-DE").trim().replace(/\s+/g, " ");
+    }
+
+    document.querySelectorAll(".check-form").forEach((form) => {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const answer = form.dataset.answer;
+        const feedback = form.querySelector(".feedback");
+        const answerInput = form.querySelector("input");
+        const correct = normalize(answerInput.value) === normalize(answer);
+        feedback.textContent = correct
+          ? "Richtig – gut gemacht!"
+          : "Noch nicht ganz. Prüfe deine Antwort und versuche es noch einmal.";
+        feedback.className = `feedback ${correct ? "success" : "error"}`;
+      });
+    });
+
+    const quiz = document.querySelector(".quiz-form");
+    const quizFeedback = quiz.querySelector(".feedback");
+    quiz.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const answers = new FormData(quiz);
+      const correct = answers.get("key") === "zahl"
+        && answers.get("geheimtext") === "aussen"
+        && answers.get("klartext") === "innen";
+      quizFeedback.textContent = correct
+        ? "Richtig – gut gemacht!"
+        : "Noch nicht ganz. Prüfe deine Antworten und versuche es noch einmal.";
+      quizFeedback.className = `feedback ${correct ? "success" : "error"}`;
+    });
+    quiz.addEventListener("change", () => {
+      quizFeedback.textContent = "";
+      quizFeedback.className = "feedback";
+    });
+
+    document.querySelectorAll(".sequence").forEach((sequence) => {
+      const checkButton = sequence.nextElementSibling;
+      const feedback = checkButton.nextElementSibling;
+      let draggedRow = null;
+      let pointerId = null;
+
+      function announceMove(row) {
+        const position = [...sequence.children].indexOf(row) + 1;
+        feedback.textContent = `${row.querySelector("span").textContent}: Position ${position}.`;
+        feedback.className = "feedback";
+      }
+
+      sequence.addEventListener("click", (event) => {
+        const button = event.target.closest(".move-up, .move-down");
+        if (!button) return;
+        const row = button.closest(".sequence-row");
+        if (button.classList.contains("move-up") && row.previousElementSibling) {
+          sequence.insertBefore(row, row.previousElementSibling);
+        } else if (button.classList.contains("move-down") && row.nextElementSibling) {
+          sequence.insertBefore(row.nextElementSibling, row);
+        } else {
+          return;
+        }
+        button.focus();
+        announceMove(row);
+      });
+
+      sequence.addEventListener("pointerdown", (event) => {
+        const handle = event.target.closest(".drag-handle");
+        if (!handle || !event.isPrimary || event.button !== 0) return;
+        event.preventDefault();
+        draggedRow = handle.closest(".sequence-row");
+        pointerId = event.pointerId;
+        draggedRow.classList.add("dragging");
+        sequence.setPointerCapture(pointerId);
+      });
+
+      sequence.addEventListener("pointermove", (event) => {
+        if (!draggedRow || event.pointerId !== pointerId) return;
+        const target = document.elementFromPoint(event.clientX, event.clientY)?.closest(".sequence-row");
+        if (!target || target === draggedRow || target.parentElement !== sequence) return;
+        const rows = [...sequence.children];
+        if (rows.indexOf(draggedRow) < rows.indexOf(target)) {
+          sequence.insertBefore(draggedRow, target.nextElementSibling);
+        } else {
+          sequence.insertBefore(draggedRow, target);
+        }
+        announceMove(draggedRow);
+      });
+
+      function finishDrag(event) {
+        if (!draggedRow || event.pointerId !== pointerId) return;
+        draggedRow.classList.remove("dragging");
+        draggedRow = null;
+        pointerId = null;
+      }
+
+      sequence.addEventListener("pointerup", finishDrag);
+      sequence.addEventListener("pointercancel", finishDrag);
+      sequence.addEventListener("lostpointercapture", finishDrag);
+
+      checkButton.addEventListener("click", () => {
+        const correct = [...sequence.children].every((row, index) => row.dataset.step === String(index + 1));
+        feedback.textContent = correct
+          ? "Richtig – die Reihenfolge stimmt!"
+          : "Die Reihenfolge stimmt noch nicht. Versuche es erneut.";
+        feedback.className = `feedback ${correct ? "success" : "error"}`;
+      });
+    });
+
+    const foodInput = document.querySelector("#favorite-food");
+    const keyInput = document.querySelector("#favorite-key");
+    const result = document.querySelector("#favorite-result");
+
+    function encryptCaesar(text, key) {
+      return [...text].map((character) => {
+        const code = character.charCodeAt(0);
+        if (code >= 65 && code <= 90) return String.fromCharCode((code - 65 + key) % 26 + 65);
+        if (code >= 97 && code <= 122) return String.fromCharCode((code - 97 + key) % 26 + 97);
+        return character;
+      }).join("");
+    }
+
+    function updateFoodCipher() {
+      const key = Number(keyInput.value);
+      const validKey = Number.isInteger(key) && key >= 1 && key <= 25;
+      keyInput.setCustomValidity(validKey || keyInput.value === "" ? "" : "Der Schlüssel muss eine ganze Zahl von 1 bis 25 sein.");
+      result.textContent = foodInput.value
+        ? validKey ? encryptCaesar(foodInput.value, key) : "Bitte einen Schlüssel von 1 bis 25 eingeben."
+        : "Dein Geheimtext erscheint hier";
+    }
+
+    foodInput.addEventListener("input", updateFoodCipher);
+    keyInput.addEventListener("input", updateFoodCipher);
+  </script>
+</body>
+</html>
