@@ -463,21 +463,21 @@
       </article>
 
       <article class="card wide" hidden>
-        <div class="card-head"><span class="number">10</span><h2>Dein Lieblingsessen</h2></div>
-        <p>Verschlüssle dein Lieblingsessen. Wähle einen Schlüssel und lies den Geheimtext ab.</p>
+        <div class="card-head"><span class="number">10</span><h2>Eigenes Wort verschlüsseln</h2></div>
+        <p>Was ist dein Lieblingsessen? Verschlüssle es mit der Caesar-Chiffre und einem beliebigen Schlüssel.</p>
+        <p>Gib den Geheimtext und den Schlüssel ein. Der Klartext wird direkt angezeigt, damit du deine Verschlüsselung überprüfen kannst.</p>
         <div class="grid">
           <div>
-            <label for="favorite-food">Lieblingsessen</label>
-            <input id="favorite-food" type="text" placeholder="z. B. PIZZA" autocomplete="off">
+            <label for="ciphertext">Geheimtext</label>
+            <input id="ciphertext" type="text" placeholder="z. B. SLCCD" autocomplete="off">
           </div>
           <div>
-            <label for="favorite-key">Schlüssel (1–25)</label>
-            <input id="favorite-key" type="number" min="1" max="25" step="1" value="3">
+            <label for="decrypt-key">Schlüssel (1–25)</label>
+            <input id="decrypt-key" type="number" min="1" max="25" step="1" value="3">
           </div>
         </div>
-        <label for="favorite-result">Dein Geheimtext</label>
-        <output id="favorite-result" class="result-box" aria-live="polite">Dein Geheimtext erscheint hier</output>
-        <p class="hint">Es werden die Buchstaben A–Z verschoben. Leerzeichen, Satzzeichen und andere Zeichen bleiben unverändert.</p>
+        <label for="plaintext-result">Klartext</label>
+        <output id="plaintext-result" class="result-box" aria-live="polite">Der Klartext erscheint hier</output>
       </article>
     </section>
     <button class="task-next" type="button">Weiter →</button>
@@ -618,30 +618,30 @@
       });
     });
 
-    const foodInput = document.querySelector("#favorite-food");
-    const keyInput = document.querySelector("#favorite-key");
-    const result = document.querySelector("#favorite-result");
+    const ciphertextInput = document.querySelector("#ciphertext");
+    const keyInput = document.querySelector("#decrypt-key");
+    const result = document.querySelector("#plaintext-result");
 
-    function encryptCaesar(text, key) {
+    function decryptCaesar(text, key) {
       return [...text].map((character) => {
         const code = character.charCodeAt(0);
-        if (code >= 65 && code <= 90) return String.fromCharCode((code - 65 + key) % 26 + 65);
-        if (code >= 97 && code <= 122) return String.fromCharCode((code - 97 + key) % 26 + 97);
+        if (code >= 65 && code <= 90) return String.fromCharCode((code - 65 - key + 26) % 26 + 65);
+        if (code >= 97 && code <= 122) return String.fromCharCode((code - 97 - key + 26) % 26 + 97);
         return character;
       }).join("");
     }
 
-    function updateFoodCipher() {
+    function updatePlaintext() {
       const key = Number(keyInput.value);
       const validKey = Number.isInteger(key) && key >= 1 && key <= 25;
       keyInput.setCustomValidity(validKey || keyInput.value === "" ? "" : "Der Schlüssel muss eine ganze Zahl von 1 bis 25 sein.");
-      result.textContent = foodInput.value
-        ? validKey ? encryptCaesar(foodInput.value, key) : "Bitte einen Schlüssel von 1 bis 25 eingeben."
-        : "Dein Geheimtext erscheint hier";
+      result.textContent = ciphertextInput.value
+        ? validKey ? decryptCaesar(ciphertextInput.value, key) : "Bitte einen Schlüssel von 1 bis 25 eingeben."
+        : "Der Klartext erscheint hier";
     }
 
-    foodInput.addEventListener("input", updateFoodCipher);
-    keyInput.addEventListener("input", updateFoodCipher);
+    ciphertextInput.addEventListener("input", updatePlaintext);
+    keyInput.addEventListener("input", updatePlaintext);
   </script>
 </body>
 </html>
